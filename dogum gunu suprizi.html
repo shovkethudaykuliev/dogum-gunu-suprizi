@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İyi Ki Doğdun Canım Babam!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fff5eb; 
+            color: #4a3728;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+            margin: 0;
+            min-height: 100vh;
+            position: relative;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 8px 20px rgba(222, 184, 135, 0.3); 
+            border: 2px solid #ffe4cc;
+            position: relative;
+            /* Kutunun arkada kalması için z-index değerini düşürdük */
+            z-index: 5; 
+        }
+        h1 {
+            color: #d2691e;
+            font-size: 28px;
+        }
+        .baba-resim {
+            width: 100px;
+            height: 100px;
+            background-color: #ffe4cc;
+            border-radius: 50%;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #5c4033;
+        }
+        .buton {
+            background-color: #ff7f50;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0px 4px 10px rgba(255, 127, 80, 0.4);
+            transition: 0.3s;
+        }
+        .buton:hover {
+            background-color: #e06336;
+            transform: scale(1.05);
+        }
+        #surpriz-mesaj {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #fff0e0;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #d2691e;
+            border-left: 5px solid #ff7f50;
+        }
+        
+        /* EFEKTLERİ EN ÖNE GETİREN YENİ STİL */
+        .parcacik {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            /* z-index: 9999 sayesinde her şeyin en önünde görünür */
+            z-index: 9999; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Canım Babam, İyi Ki Doğdun! 🎂</h1>
+    <p>Dünyanın en tatlı, en fedakar ve en harika babası... Yeni yaşın sana hep sağlık, neşe ve huzur getirsin. Bizim başımızın tacısın!</p>
+    
+    <button class="buton" onclick="surprizYap()">Sürprizi Gör! 🎉</button>
+    
+    <div id="surpriz-mesaj">
+        Sürpriz! Seni çok seviyoruz. İyi ki varsın, iyi ki bizim babamızsın! 🎈
+    </div>
+</div>
+
+<script>
+    var animasyonBasladi = false;
+
+    function surprizYap() {
+        document.getElementById("surpriz-mesaj").style.display = "block";
+        
+        if (animasyonBasladi) return;
+        animasyonBasladi = true;
+
+        // Sürekli patlama döngüsü
+        setInterval(function() {
+            var x = Math.random() * window.innerWidth;
+            var y = Math.random() * window.innerHeight;
+            patlamaYarat(x, y);
+        }, 600);
+    }
+
+    function patlamaYarat(x, y) {
+        var renkler = ['#ff4500', '#ffee55', '#22ff22', '#22ffff', '#ff22ff', '#ff7f50', '#e84118', '#00a8ff'];
+        var parcacikSayisi = 50;
+
+        for (var i = 0; i < parcacikSayisi; i++) {
+            var p = document.createElement('div');
+            p.className = 'parcacik';
+            p.style.backgroundColor = renkler[Math.floor(Math.random() * renkler.length)];
+            
+            // Konfeti görünümü için bazılarını kare yapalım
+            if(Math.random() > 0.5) {
+                p.style.borderRadius = '50%';
+            } else {
+                p.style.borderRadius = '0px';
+            }
+            
+            p.style.left = x + 'px';
+            p.style.top = y + 'px';
+
+            var aci = Math.random() * Math.PI * 2;
+            var hiz = Math.random() * 8 + 3;
+            var tX = Math.cos(aci) * hiz * 25;
+            var tY = Math.sin(aci) * hiz * 25;
+
+            document.body.appendChild(p);
+
+            p.animate([
+                { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
+                { transform: 'translate(' + tX + 'px, ' + tY + 'px) scale(0.3) rotate(360deg)', opacity: 0 }
+            ], {
+                duration: 1200 + Math.random() * 600,
+                easing: 'ease-out',
+                fill: 'forwards'
+            });
+
+            Sifirla(p);
+        }
+    }
+
+    function Sifirla(element) {
+        setTimeout(function() {
+            element.remove();
+        }, 1800);
+    }
+</script>
+
+</body>
+</html>
